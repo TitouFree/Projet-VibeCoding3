@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cartes de prix réutilisables</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f3f4f6;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      .pricing-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+
+      .pricing-card {
+        width: 300px;
+        background-color: #ffffff;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        padding: 20px 18px 18px;
+        text-align: left;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: transform 150ms ease, box-shadow 150ms ease;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      }
+
+      .pricing-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .pricing-price {
+        font-size: 20px;
+        color: #16a34a;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .pricing-features {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        border-top: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .pricing-features li {
+        padding: 6px 0;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 14px;
+        color: #4b5563;
+      }
+
+      .pricing-features li:last-child {
+        border-bottom: none;
+      }
+
+      .pricing-button {
+        background: #2563eb;
+        color: #ffffff;
+        padding: 10px 20px;
+        border: none;
+        margin-top: 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        align-self: flex-start;
+        transition: background 150ms ease, transform 120ms ease,
+          box-shadow 120ms ease;
+      }
+
+      .pricing-button:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4);
+      }
+
+      .pricing-button:active {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+
+      .pricing-card--accent {
+        border-color: #22c55e;
+      }
+
+      .pricing-card--accent .pricing-price {
+        color: #22c55e;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="pricing-grid" id="pricing-grid">
+      <!-- Les cartes seront injectées ici par JavaScript -->
+    </div>
+
+    <script>
+      // "Composant" Carte(titre, prix, caractéristiques, accent)
+      function createPricingCard(options) {
+        const card = document.createElement("article");
+        card.className = "pricing-card";
+        if (options.accent) {
+          card.classList.add("pricing-card--accent");
+        }
+
+        const title = document.createElement("h2");
+        title.className = "pricing-title";
+        title.textContent = options.title;
+
+        const price = document.createElement("p");
+        price.className = "pricing-price";
+        price.textContent = options.price;
+
+        const list = document.createElement("ul");
+        list.className = "pricing-features";
+        options.features.forEach((feature) => {
+          const li = document.createElement("li");
+          li.textContent = feature;
+          list.appendChild(li);
+        });
+
+        const button = document.createElement("button");
+        button.className = "pricing-button";
+        button.textContent = options.buttonLabel;
+
+        // Rendre le bouton "répondant"
+        button.addEventListener("click", () => {
+          alert(
+            "Vous avez choisi le plan : " +
+              options.title +
+              " (" +
+              options.price +
+              ")"
+          );
+        });
+
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(list);
+        card.appendChild(button);
+
+        return card;
+      }
+
+      // Exemple d'utilisation du composant
+      const plans = [
+        {
+          title: "Forfait de base",
+          price: "9,99 $ / mois",
+          features: [
+            "1 Go de stockage",
+            "Assistance de base",
+            "Toutes les fonctionnalités principales",
+          ],
+          buttonLabel: "Démarrer l'essai",
+          accent: false,
+        },
+        {
+          title: "Forfait Pro",
+          price: "19,99 $ / mois",
+          features: [
+            "50 Go de stockage",
+            "Assistance prioritaire",
+            "Fonctionnalités avancées",
+          ],
+          buttonLabel: "Choisir ce plan",
+          accent: true,
+        },
+        {
+          title: "Forfait Équipe",
+          price: "39,99 $ / mois",
+          features: [
+            "Stockage illimité",
+            "Support 24/7",
+            "Accès multi-utilisateurs",
+          ],
+          buttonLabel: "Contacter les ventes",
+          accent: false,
+        },
+      ];
+
+      const grid = document.getElementById("pricing-grid");
+      plans.forEach((plan) => {
+        const card = createPricingCard(plan);
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>
